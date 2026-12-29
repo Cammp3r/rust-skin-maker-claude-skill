@@ -3,3 +3,4 @@ __pycache__/
 *.jxr
 # never commit Facepunch default textures
 defaults/
+dist/

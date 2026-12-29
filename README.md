@@ -1,5 +1,7 @@
 # rust-skin-maker
 
+**English** · [Українська](README.uk.md) · [Русский](README.ru.md)
+
 A [Claude](https://claude.ai) skill for making **Rust (Facepunch) Steam Workshop skins** together
 with Claude - fewer prompts, fewer test rounds, cleaner results.
 
@@ -28,8 +30,9 @@ game, so the skill is built around getting from idea to finished skin in as few
 
 ## Install
 
-- **Claude app (claude.ai)**: download the `.skill` file from the Releases page (or zip this
-  folder) and add it under your skills/capabilities settings, if your plan/organisation allows
+- **Claude app (claude.ai)**: download `rust-skin-maker.skill` from the
+  [Releases](https://github.com/Cammp3r/rust-skin-maker-claude-skil/releases/latest) page (or zip
+  this folder) and add it under your skills/capabilities settings, if your plan/organisation allows
   custom skills.
 - **Claude Code**: copy this folder to `~/.claude/skills/rust-skin-maker/`.
 
