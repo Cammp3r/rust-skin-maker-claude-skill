@@ -9,6 +9,14 @@ You work in Rust's built-in Workshop editor; Claude designs the textures. Claude
 game, so the skill is built around getting from idea to finished skin in as few
 "load texture → screenshot → fix" rounds as possible.
 
+## Skins made with it
+
+| [![AK Retro Stripe](images/ak-retro-stripe.png)](https://steamcommunity.com/sharedfiles/filedetails/?id=3865708996) | [![Pet Flap Door](images/pet-flap-door.png)](https://steamcommunity.com/sharedfiles/filedetails/?id=3864688643) |
+|:---:|:---:|
+| **[AK Retro Stripe](https://steamcommunity.com/sharedfiles/filedetails/?id=3865708996)**<br>AK47 - anthracite with an 80s racing stripe and a red-tipped front sight | **[Pet Flap Door](https://steamcommunity.com/sharedfiles/filedetails/?id=3864688643)**<br>Sheet Metal Door - weathered teal door with a see-through pet flap |
+
+Also: AK Dark Spectrum. Made a skin with this skill? Open a PR and add it here.
+
 ## What's inside
 
 - **`SKILL.md`** - the step-by-step method Claude follows: picking an idea, getting the default
@@ -59,14 +67,13 @@ screenshots. Please contribute the new map back (see below).
 
 ## Contributing
 
+**This project is alive and will keep getting updates** - new item maps, recipes and fixes
+after Rust updates. Right now only the AK47 and the Sheet Metal Door are fully mapped, but the
+skill works for **any** item: Claude maps a new one with 1-2 test textures. You can help it grow
+so everyone can make skins for more items.
+
 Mapped a new item? Add `references/models/<item>.md` in the same format as `ak47.md`
 (materials, sizes, part coordinates, orientation, what worked, what didn't) and open a PR.
-
-## Skins made with it
-
-- AK Dark Spectrum - https://steamcommunity.com/sharedfiles/filedetails/?id=3865708996
-- AK Retro Stripe
-- Stray Cat Door (sheet metal door with a pet flap)
 
 ## License
 
