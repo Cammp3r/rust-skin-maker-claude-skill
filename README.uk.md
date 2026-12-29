@@ -34,7 +34,7 @@
 ## Встановлення
 
 - **Застосунок Claude (claude.ai)**: завантажте файл `rust-skin-maker.skill` зі сторінки
-  [Releases](https://github.com/Cammp3r/rust-skin-maker-claude-skil/releases/latest) і додайте його
+  [Releases](https://github.com/Cammp3r/rust-skin-maker-claude-skill/releases/latest) і додайте його
   в налаштуваннях Skills / Capabilities, якщо ваш план чи організація дозволяє власні скіли.
 - **Claude Code**: скопіюйте цю папку в `~/.claude/skills/rust-skin-maker/`.
 
