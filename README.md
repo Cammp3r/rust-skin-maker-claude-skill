@@ -1,0 +1,71 @@
+# rust-skin-maker
+
+A [Claude](https://claude.ai) skill for making **Rust (Facepunch) Steam Workshop skins** together
+with Claude - fewer prompts, fewer test rounds, cleaner results.
+
+You work in Rust's built-in Workshop editor; Claude designs the textures. Claude can't see the
+game, so the skill is built around getting from idea to finished skin in as few
+"load texture → screenshot → fix" rounds as possible.
+
+## What's inside
+
+- **`SKILL.md`** - the step-by-step method Claude follows: picking an idea, getting the default
+  textures, mapping where parts sit on the texture, designing, checking in game, publishing.
+- **Ready-made model maps** (`references/models/`) - exact texture coordinates for items that
+  were already worked out, so nobody has to rediscover them:
+  - **AK47** - receiver panels (incl. the mirrored left side), rear sight leaf, front sight
+    ears, the sideways front post and how to give it a red tip, stock neck.
+  - **Sheet Metal Door** - face/handle areas, vertical squash, transparency.
+- **Scripts** (`scripts/`, Python 3 + numpy, Pillow, scipy):
+  - `jxr_to_png.py` - convert Windows HDR `.jxr` screenshots (Game Bar / Steam HDR) to PNG
+  - `uv_islands.py`, `uv_grid.py`, `region_test.py` - texture-mapping tests
+  - `recolor_base.py` - recolour a texture but keep scratches and grain, no halos at seams
+  - `stripe_band.py` - clean, anti-aliased, tapering multi-colour stripes
+  - `alpha_cut.py` - transparent cut-outs for the editor's Alpha Cutoff
+  - `ak47_recipe.py` - a complete AK skin (base colour, receiver stripe, clean sight, red post tip)
+  - `package_skin.py` - zip the finished textures with an editor settings note
+- **Publishing notes** and **what helps / hurts store acceptance**.
+
+## Install
+
+- **Claude app (claude.ai)**: download the `.skill` file from the Releases page (or zip this
+  folder) and add it under your skills/capabilities settings, if your plan/organisation allows
+  custom skills.
+- **Claude Code**: copy this folder to `~/.claude/skills/rust-skin-maker/`.
+
+Scripts need: `pip install numpy pillow scipy imagecodecs`
+
+## How to use
+
+Just tell Claude what you want, e.g. *"I want to make an AK skin: anthracite with a retro
+racing stripe and a clean front sight"*. Claude will check the model map, ask you to download
+the default textures from the editor, and build the files.
+
+For an item that isn't mapped yet, Claude will send 1-2 test textures; you load them and send
+screenshots. Please contribute the new map back (see below).
+
+## Honest disclaimer
+
+- This skill speeds up making a skin. It **does not guarantee** that Facepunch accepts it into
+  the item store - only a few skins are picked each week.
+- Don't use other people's art, logos, sports teams or characters.
+- This repo contains **no Facepunch textures**. You download the default textures from your own
+  Rust editor.
+- Coordinates were mapped in December 2026; a Rust update can move things. If a recipe misses,
+  re-run one test and update the map.
+
+## Contributing
+
+Mapped a new item? Add `references/models/<item>.md` in the same format as `ak47.md`
+(materials, sizes, part coordinates, orientation, what worked, what didn't) and open a PR.
+
+## Skins made with it
+
+- AK Dark Spectrum - https://steamcommunity.com/sharedfiles/filedetails/?id=3865708996
+- AK Retro Stripe
+- Stray Cat Door (sheet metal door with a pet flap)
+
+## License
+
+MIT - see [LICENSE](LICENSE). Rust is a trademark of Facepunch Studios; this project is not
+affiliated with or endorsed by Facepunch or Valve.
