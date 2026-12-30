@@ -14,6 +14,8 @@
 | [![AK Retro Stripe](images/ak-retro-stripe.png)](https://steamcommunity.com/sharedfiles/filedetails/?id=3865708996) | [![Pet Flap Door](images/pet-flap-door.png)](https://steamcommunity.com/sharedfiles/filedetails/?id=3864688643) |
 |:---:|:---:|
 | **[AK Retro Stripe](https://steamcommunity.com/sharedfiles/filedetails/?id=3865708996)**<br>AK47 - антрацит с гоночной полосой в стиле 80-х и красным кончиком мушки | **[Pet Flap Door](https://steamcommunity.com/sharedfiles/filedetails/?id=3864688643)**<br>Sheet Metal Door - потёртая бирюзовая дверь с прозрачной дверцей для кота |
+| ![Cell Block Orange Shirt](images/cell-block-orange-shirt.png) | [![Cell Block Orange Pants](images/cell-block-orange-pants.png)](https://steamcommunity.com/sharedfiles/filedetails/?id=3866685094) |
+| **Cell Block Orange Shirt**<br>Collared Shirt - выцветший тюремный оранжевый, нарисованные нагрудные карманы, бирка с номером и трафаретный DOC на спине | **[Cell Block Orange Pants](https://steamcommunity.com/sharedfiles/filedetails/?id=3866685094)**<br>Pants - потёртые тюремные штаны с заплаткой на колене, заклёпками и трафаретными DOC и номером |
 
 Также: AK Dark Spectrum. Сделали скин с помощью этого скилла? Откройте PR и добавьте его сюда.
 
@@ -27,6 +29,9 @@
   - **AK47** - панели ствольной коробки (включая зеркальную левую сторону), прицельная планка,
     «ушки» мушки, боковой столбик мушки и как сделать ему красный кончик, шейка приклада.
   - **Sheet Metal Door** - зоны полотна и ручки, вертикальное сжатие, прозрачность.
+  - **Pants** - пояс, передняя и задняя половины, карманы, колени, бок бедра, низ штанин.
+  - **Collared Shirt** - все UV-острова (рукава, подвёрнутая часть, спина, полы, планка, воротник,
+    манжеты), расположение пуговиц и нагрудных карманов.
 - **Скрипты** (`scripts/`, Python 3 + numpy, Pillow, scipy):
   - `jxr_to_png.py` - конвертирует HDR-скриншоты Windows `.jxr` (Game Bar / Steam HDR) в PNG
   - `uv_islands.py`, `uv_grid.py`, `region_test.py` - тесты разметки текстур
@@ -36,6 +41,8 @@
   - `alpha_cut.py` - прозрачные вырезы для Alpha Cutoff в редакторе
   - `ak47_recipe.py` - готовый скин для АК (базовый цвет, полоса на коробке, чистый прицел,
     красный кончик мушки)
+  - `clothing.py` - скины для одежды по JSON-рецепту: перекраска ткани с сохранением складок,
+    карманы, заплатки, трафареты, бирки, пуговицы, заклёпки, грязь, хлорка и normal-карта
   - `package_skin.py` - пакует готовые текстуры в zip вместе с заметкой о настройках редактора
 - **Заметки о публикации** и **что помогает / мешает попасть в магазин**.
 
@@ -70,7 +77,8 @@
 ## Как помочь проекту
 
 **Проект живой и будет обновляться** - новые карты предметов, рецепты и исправления после
-обновлений Rust. Сейчас полностью разобраны только AK47 и Sheet Metal Door, но скилл работает с
+обновлений Rust. Сейчас полностью разобраны AK47, Sheet Metal Door, Pants и Collared Shirt (плюс готовые
+рецепты одежды в `references/recipes/`), но скилл работает с
 **любым** предметом: Claude разбирает новый за 1-2 тестовые текстуры. Вы тоже можете его
 дополнять, чтобы все могли делать скины для большего числа предметов.
 

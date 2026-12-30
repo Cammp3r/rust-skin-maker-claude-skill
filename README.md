@@ -14,6 +14,8 @@ game, so the skill is built around getting from idea to finished skin in as few
 | [![AK Retro Stripe](images/ak-retro-stripe.png)](https://steamcommunity.com/sharedfiles/filedetails/?id=3865708996) | [![Pet Flap Door](images/pet-flap-door.png)](https://steamcommunity.com/sharedfiles/filedetails/?id=3864688643) |
 |:---:|:---:|
 | **[AK Retro Stripe](https://steamcommunity.com/sharedfiles/filedetails/?id=3865708996)**<br>AK47 - anthracite with an 80s racing stripe and a red-tipped front sight | **[Pet Flap Door](https://steamcommunity.com/sharedfiles/filedetails/?id=3864688643)**<br>Sheet Metal Door - weathered teal door with a see-through pet flap |
+| ![Cell Block Orange Shirt](images/cell-block-orange-shirt.png) | [![Cell Block Orange Pants](images/cell-block-orange-pants.png)](https://steamcommunity.com/sharedfiles/filedetails/?id=3866685094) |
+| **Cell Block Orange Shirt**<br>Collared Shirt - faded prison orange with painted chest pockets, a number tape and a stencilled DOC on the back | **[Cell Block Orange Pants](https://steamcommunity.com/sharedfiles/filedetails/?id=3866685094)**<br>Pants - worn prison orange with a knee patch, rivets and stencilled DOC / inmate number |
 
 Also: AK Dark Spectrum. Made a skin with this skill? Open a PR and add it here.
 
@@ -26,6 +28,9 @@ Also: AK Dark Spectrum. Made a skin with this skill? Open a PR and add it here.
   - **AK47** - receiver panels (incl. the mirrored left side), rear sight leaf, front sight
     ears, the sideways front post and how to give it a red tip, stock neck.
   - **Sheet Metal Door** - face/handle areas, vertical squash, transparency.
+  - **Pants** - belt, front/back halves, pockets, knees, the side of the thigh, hem.
+  - **Collared Shirt** - every UV island (sleeves, rolled band, back, fronts, placket, collar,
+    cuffs), button positions, where chest pockets land.
 - **Scripts** (`scripts/`, Python 3 + numpy, Pillow, scipy):
   - `jxr_to_png.py` - convert Windows HDR `.jxr` screenshots (Game Bar / Steam HDR) to PNG
   - `uv_islands.py`, `uv_grid.py`, `region_test.py` - texture-mapping tests
@@ -33,6 +38,8 @@ Also: AK Dark Spectrum. Made a skin with this skill? Open a PR and add it here.
   - `stripe_band.py` - clean, anti-aliased, tapering multi-colour stripes
   - `alpha_cut.py` - transparent cut-outs for the editor's Alpha Cutoff
   - `ak47_recipe.py` - a complete AK skin (base colour, receiver stripe, clean sight, red post tip)
+  - `clothing.py` - clothing skins from a JSON recipe: fabric recolour that keeps the folds,
+    pockets, patches, stencils, name tapes, buttons, rivets, dirt, bleach, plus a matching normal map
   - `package_skin.py` - zip the finished textures with an editor settings note
 - **Publishing notes** and **what helps / hurts store acceptance**.
 
@@ -49,7 +56,8 @@ Scripts need: `pip install numpy pillow scipy imagecodecs`
 ## How to use
 
 Just tell Claude what you want, e.g. *"I want to make an AK skin: anthracite with a retro
-racing stripe and a clean front sight"*. Claude will check the model map, ask you to download
+racing stripe and a clean front sight"* or *"orange prison pants with dirt, patches and a
+stencilled number"*. Claude will check the model map, ask you to download
 the default textures from the editor, and build the files.
 
 For an item that isn't mapped yet, Claude will send 1-2 test textures; you load them and send
@@ -68,7 +76,8 @@ screenshots. Please contribute the new map back (see below).
 ## Contributing
 
 **This project is alive and will keep getting updates** - new item maps, recipes and fixes
-after Rust updates. Right now only the AK47 and the Sheet Metal Door are fully mapped, but the
+after Rust updates. Right now the AK47, Sheet Metal Door, Pants and Collared Shirt are fully mapped (plus ready
+clothing recipes in `references/recipes/`), but the
 skill works for **any** item: Claude maps a new one with 1-2 test textures. You can help it grow
 so everyone can make skins for more items.
 

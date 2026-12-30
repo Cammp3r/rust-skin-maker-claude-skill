@@ -1,0 +1,29 @@
+{
+  "name": "cell_block_orange_shirt",
+  "item": "Collared Shirt (1024x1024, island ids from the normal map, see references/models/collared_shirt.md)",
+  "color": "#E8621C",
+  "dark_color": "#B9481A",
+  "trims": [
+    {"islands": [3, 4, 5, 12, 13], "amount": 0.45},
+    {"rows": [255, 256], "within_islands": [1, 2], "amount": 0.36},
+    {"rect": [660, 0, 702, 1024], "within_islands": [9], "amount": 0.27}
+  ],
+  "pockets": [
+    {"rect": [492, 585, 606, 700], "flap_y": 622},
+    {"rect": [722, 585, 836, 700], "flap_y": 622}
+  ],
+  "buttons": [{"at": [[690, 608], [690, 678], [690, 755], [690, 836], [690, 915]], "r": 7}],
+  "tapes": [{"rect": [496, 552, 602, 576], "text": "07-341", "size": 19}],
+  "stencils": [
+    {"text": "DOC", "center": [212, 640], "size": 130},
+    {"text": "07-341", "center": [212, 745], "size": 54}
+  ],
+  "dirt": [
+    {"rows": [930, 1010], "within_islands": [9, 10, 11], "amount": 0.9},
+    {"islands": [3], "amount": 0.7},
+    {"islands": [12, 13], "amount": 0.5},
+    {"spot": [30, 650, 45, 70], "amount": 0.5}, {"spot": [400, 650, 45, 70], "amount": 0.5},
+    {"spot": [440, 650, 45, 70], "amount": 0.5}, {"spot": [900, 650, 45, 70], "amount": 0.5}
+  ],
+  "bleach": {"threshold": 0.8, "amount": 0.32}
+}

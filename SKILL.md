@@ -82,6 +82,15 @@ Lessons that cost a lot of rounds (read them):
 - Model recipes live in `references/models/*.md` with exact pixel coordinates (in the default
   texture's resolution - scale them if the person's texture is a different size).
 - Minimal designs read better in game. Wear, dirt and chipped paint suit Rust.
+- **Clothing** (`scripts/clothing.py` + a JSON recipe): recolours fabric but keeps the folds,
+  then adds pockets with flaps, stitched patches, name tapes, spray stencils, buttons, rivets,
+  dirt, bleach stains, a frayed hem and a belt - and writes a normal map with the relief of all
+  of it. Accepted clothing skins look rich because of exactly these small details plus the
+  original folds; a flat recolour looks cheap. Examples: `references/recipes/*.json`.
+  Check text in game: it can read mirrored depending on the UV. Keep text small and on-theme
+  (big words or brand-like logos hurt acceptance).
+- Ask for 2-3 screenshots of **accepted** skins for the same item before designing: they show
+  what details the item supports (e.g. shirts get painted pockets; the mesh has none).
 
 ### 5. Check in game
 Ask for: both sides, first-person view (sights against the sky), and close-ups of anything
@@ -99,6 +108,8 @@ tax details; never enter them for them), and promotion.
 - `scripts/uv_islands.py`, `scripts/uv_grid.py`, `scripts/region_test.py` - mapping tests.
 - `scripts/recolor_base.py`, `scripts/stripe_band.py`, `scripts/alpha_cut.py` - design tools.
 - `scripts/ak47_recipe.py` - full AK pipeline (base + band + clean sight + red post tip).
+- `scripts/clothing.py` - clothing builder from a JSON recipe (`--islands` writes a numbered UV island map).
 - `scripts/package_skin.py` - zip a finished skin.
-- `references/models/ak47.md`, `references/models/sheet_metal_door.md` - mapped items.
+- `references/models/ak47.md`, `sheet_metal_door.md`, `pants.md`, `collared_shirt.md` - mapped items.
+- `references/recipes/` - ready clothing recipes (Cell Block Orange shirt and pants).
 - `references/facepunch_rules.md`, `references/publishing.md`.

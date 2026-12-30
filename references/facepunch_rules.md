@@ -8,10 +8,14 @@ Helps:
 - Items with few existing skins (beds, boxes, less common weapons/clothes).
 - Good Steam page: clear title, short description, 4-6 good screenshots in game.
 - Votes and subscriptions - share the link in Rust communities (no vote buying).
-- Sets (several items in one theme).
+- Sets (several items in one theme). Group them in a Workshop collection ("Add to collection" on an
+  item page) with one cover image showing all items, and link the items to each other in their descriptions.
 
 Hurts or gets rejected:
-- Text on the skin, brand logos, real sports teams, album art, characters from other games/films.
+- Big text, brand logos, real sports teams, album art, characters from other games/films
+  (anime emblems and symbols included - change the shape completely or drop the idea).
+  Small on-theme text is fine and common on accepted skins: stencilled numbers, a name tape,
+  hazard markings (Oil King AK47, Sergeant Shirt).
 - Copies of existing skins - search the Workshop first.
 - Very bright/flat colours with no shading (unless it is clearly the design).
 - Glowing iron sights - not allowed for a long time; only old skins have them.

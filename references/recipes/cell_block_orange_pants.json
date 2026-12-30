@@ -1,0 +1,28 @@
+{
+  "name": "cell_block_orange_pants",
+  "item": "Pants (1024x1024, see references/models/pants.md)",
+  "color": "#E8621C",
+  "dark_color": "#B9481A",
+  "shading": {"strength": 1.0, "lo": 0.55, "hi": 1.45, "fine_abs": 1.4},
+  "fade": {"top": 1.06, "bottom": 0.94},
+  "trims": [
+    {"rect": [25, 413, 97, 542], "amount": 0.5},
+    {"rect": [493, 413, 625, 548], "amount": 0.5},
+    {"rect": [958, 418, 1000, 556], "amount": 0.5}
+  ],
+  "patches": [{"poly": [[110, 600], [215, 592], [222, 700], [118, 708]]}],
+  "stencils": [
+    {"text": "07-341", "center": [882, 232], "size": 46},
+    {"text": "DOC", "center": [62, 300], "size": 46, "rotate": -90}
+  ],
+  "rivets": [{"at": [[30, 418], [92, 418], [498, 418], [620, 418], [963, 423], [996, 423]]}],
+  "dirt": [
+    {"rows": [860, 990], "amount": 0.9},
+    {"spot": [150, 680, 70, 60], "amount": 0.55}, {"spot": [425, 680, 70, 60], "amount": 0.55},
+    {"spot": [680, 680, 70, 60], "amount": 0.55}, {"spot": [890, 680, 70, 60], "amount": 0.55},
+    {"spot": [787, 300, 400, 90], "amount": 0.25}
+  ],
+  "bleach": {"threshold": 0.78, "amount": 0.35},
+  "fray": {"rows": [975, 1005]},
+  "belt": {"rows": [20, 93], "color": "#2b2b2b"}
+}
