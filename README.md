@@ -14,8 +14,8 @@ game, so the skill is built around getting from idea to finished skin in as few
 | [![AK Retro Stripe](images/ak-retro-stripe.png)](https://steamcommunity.com/sharedfiles/filedetails/?id=3865708996) | [![Pet Flap Door](images/pet-flap-door.png)](https://steamcommunity.com/sharedfiles/filedetails/?id=3864688643) |
 |:---:|:---:|
 | **[AK Retro Stripe](https://steamcommunity.com/sharedfiles/filedetails/?id=3865708996)**<br>AK47 - anthracite with an 80s racing stripe and a red-tipped front sight | **[Pet Flap Door](https://steamcommunity.com/sharedfiles/filedetails/?id=3864688643)**<br>Sheet Metal Door - weathered teal door with a see-through pet flap |
-| ![Cell Block Orange Shirt](images/cell-block-orange-shirt.png) | [![Cell Block Orange Pants](images/cell-block-orange-pants.png)](https://steamcommunity.com/sharedfiles/filedetails/?id=3866685094) |
-| **Cell Block Orange Shirt**<br>Collared Shirt - faded prison orange with painted chest pockets, a number tape and a stencilled DOC on the back | **[Cell Block Orange Pants](https://steamcommunity.com/sharedfiles/filedetails/?id=3866685094)**<br>Pants - worn prison orange with a knee patch, rivets and stencilled DOC / inmate number |
+| [![Cell Block Orange Shirt](images/cell-block-orange-shirt.png)](https://steamcommunity.com/sharedfiles/filedetails/?id=3866804272) | [![Cell Block Orange Pants](images/cell-block-orange-pants.png)](https://steamcommunity.com/sharedfiles/filedetails/?id=3866685094) |
+| **[Cell Block Orange Shirt](https://steamcommunity.com/sharedfiles/filedetails/?id=3866804272)**<br>Collared Shirt - faded prison orange with painted chest pockets, a number tape and a stencilled DOC on the back | **[Cell Block Orange Pants](https://steamcommunity.com/sharedfiles/filedetails/?id=3866685094)**<br>Pants - worn prison orange with a knee patch, rivets and stencilled DOC / inmate number |
 
 Also: AK Dark Spectrum. Made a skin with this skill? Open a PR and add it here.
 

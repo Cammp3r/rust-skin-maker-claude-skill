@@ -14,8 +14,8 @@
 | [![AK Retro Stripe](images/ak-retro-stripe.png)](https://steamcommunity.com/sharedfiles/filedetails/?id=3865708996) | [![Pet Flap Door](images/pet-flap-door.png)](https://steamcommunity.com/sharedfiles/filedetails/?id=3864688643) |
 |:---:|:---:|
 | **[AK Retro Stripe](https://steamcommunity.com/sharedfiles/filedetails/?id=3865708996)**<br>AK47 - антрацит с гоночной полосой в стиле 80-х и красным кончиком мушки | **[Pet Flap Door](https://steamcommunity.com/sharedfiles/filedetails/?id=3864688643)**<br>Sheet Metal Door - потёртая бирюзовая дверь с прозрачной дверцей для кота |
-| ![Cell Block Orange Shirt](images/cell-block-orange-shirt.png) | [![Cell Block Orange Pants](images/cell-block-orange-pants.png)](https://steamcommunity.com/sharedfiles/filedetails/?id=3866685094) |
-| **Cell Block Orange Shirt**<br>Collared Shirt - выцветший тюремный оранжевый, нарисованные нагрудные карманы, бирка с номером и трафаретный DOC на спине | **[Cell Block Orange Pants](https://steamcommunity.com/sharedfiles/filedetails/?id=3866685094)**<br>Pants - потёртые тюремные штаны с заплаткой на колене, заклёпками и трафаретными DOC и номером |
+| [![Cell Block Orange Shirt](images/cell-block-orange-shirt.png)](https://steamcommunity.com/sharedfiles/filedetails/?id=3866804272) | [![Cell Block Orange Pants](images/cell-block-orange-pants.png)](https://steamcommunity.com/sharedfiles/filedetails/?id=3866685094) |
+| **[Cell Block Orange Shirt](https://steamcommunity.com/sharedfiles/filedetails/?id=3866804272)**<br>Collared Shirt - выцветший тюремный оранжевый, нарисованные нагрудные карманы, бирка с номером и трафаретный DOC на спине | **[Cell Block Orange Pants](https://steamcommunity.com/sharedfiles/filedetails/?id=3866685094)**<br>Pants - потёртые тюремные штаны с заплаткой на колене, заклёпками и трафаретными DOC и номером |
 
 Также: AK Dark Spectrum. Сделали скин с помощью этого скилла? Откройте PR и добавьте его сюда.
 
