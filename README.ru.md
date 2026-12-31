@@ -11,9 +11,11 @@
 
 ## Скины, сделанные с ним
 
-| [![AK Retro Stripe](images/ak-retro-stripe.png)](https://steamcommunity.com/sharedfiles/filedetails/?id=3865708996) | [![Cell Block Orange Shirt](images/cell-block-orange-shirt.png)](https://steamcommunity.com/sharedfiles/filedetails/?id=3866804272) | [![Cell Block Orange Pants](images/cell-block-orange-pants.png)](https://steamcommunity.com/sharedfiles/filedetails/?id=3866685094) |
-|:---:|:---:|:---:|
-| **[AK Retro Stripe](https://steamcommunity.com/sharedfiles/filedetails/?id=3865708996)**<br>AK47 - антрацит с гоночной полосой в стиле 80-х и красным кончиком мушки | **[Cell Block Orange Shirt](https://steamcommunity.com/sharedfiles/filedetails/?id=3866804272)**<br>Collared Shirt - выцветший тюремный оранжевый, нарисованные нагрудные карманы, бирка с номером и трафаретный DOC на спине | **[Cell Block Orange Pants](https://steamcommunity.com/sharedfiles/filedetails/?id=3866685094)**<br>Pants - потёртые тюремные штаны с заплаткой на колене, заклёпками и трафаретными DOC и номером |
+| [![Topo AK47](images/ak-topo.png)](https://steamcommunity.com/sharedfiles/filedetails/?id=3867482714) | [![AK Retro Stripe](images/ak-retro-stripe.png)](https://steamcommunity.com/sharedfiles/filedetails/?id=3865708996) |
+|:---:|:---:|
+| **[Topo AK47](https://steamcommunity.com/sharedfiles/filedetails/?id=3867482714)**<br>AK47 - тёмный графит с янтарными топографическими линиями, нарисованными на 3D-модели, поэтому они идут через всё оружие без разрывов; чистый прицел с янтарным кончиком | **[AK Retro Stripe](https://steamcommunity.com/sharedfiles/filedetails/?id=3865708996)**<br>AK47 - антрацит с гоночной полосой в стиле 80-х и красным кончиком мушки |
+| [![Cell Block Orange Shirt](images/cell-block-orange-shirt.png)](https://steamcommunity.com/sharedfiles/filedetails/?id=3866804272) | [![Cell Block Orange Pants](images/cell-block-orange-pants.png)](https://steamcommunity.com/sharedfiles/filedetails/?id=3866685094) |
+| **[Cell Block Orange Shirt](https://steamcommunity.com/sharedfiles/filedetails/?id=3866804272)**<br>Collared Shirt - выцветший тюремный оранжевый, нарисованные нагрудные карманы, бирка с номером и трафаретный DOC на спине | **[Cell Block Orange Pants](https://steamcommunity.com/sharedfiles/filedetails/?id=3866685094)**<br>Pants - потёртые тюремные штаны с заплаткой на колене, заклёпками и трафаретными DOC и номером |
 
 Также: AK Dark Spectrum, [Matcha Latte Coffee Can](https://steamcommunity.com/sharedfiles/filedetails/?id=3867093793). Сделали скин с помощью этого скилла? Откройте PR и добавьте его сюда.
 
