@@ -41,7 +41,7 @@ Also: AK Dark Spectrum. Made a skin with this skill? Open a PR and add it here.
   - `clothing.py` - clothing skins from a JSON recipe: fabric recolour that keeps the folds,
     pockets, patches, stencils, name tapes, buttons, rivets, dirt, bleach, plus a matching normal map
   - `meshlib.py`, `mesh_preview.py`, `mesh_select.py`, `mesh_pattern.py`, `ak47_mesh_sight.py` -
-    **model-based workflow**: give Claude the item's `.obj` and it designs on the real 3D shape,
+    **model-based workflow**: give Claude the item's `.obj` (editor → EDIT → **Download**) and it designs on the real 3D shape,
     selects parts in 3D (e.g. a clean AK sight with no remnants) and renders previews before you
     open the game (`references/mesh_workflow.md`)
   - `package_skin.py` - zip the finished textures with an editor settings note

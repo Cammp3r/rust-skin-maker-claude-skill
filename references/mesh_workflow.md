@@ -15,11 +15,16 @@ First result (Dec 2026): AK "Topo" - designed and cut entirely from the model, l
 game as in the preview, clean sight without remnants, in one round.
 
 ## Getting the model
-The person exports the item from their own copy of the game (for example with an asset viewer
-and Blender) as **.obj with UVs**. Facepunch does not publish these models, so:
+The in-game Workshop editor exports it: **Workshop → the item → EDIT tab → `Download` button at the
+top of the MATERIALS panel** (next to `Info` and `Import`). It saves the item's model as **.obj with
+UVs** (object names like `ak47_Body_LOD0`, one per material). No extra tools needed.
+The model is still Facepunch's asset, so:
 - never commit `.obj/.fbx/.blend` files or renders of the bare model to a public repo or pack;
 - only commit what you learned from them (coordinates, selection rules) in `references/models/`.
-Before using a downloaded model, check it is plain OBJ text (`file model.obj`), nothing else.
+Before using a model file, check it is plain OBJ text (`file model.obj`).
+
+Other slots worth knowing in the same editor: **Emission** (+ Emission Color) makes parts glow -
+e.g. contour lines or a sight tip; **Occlusion** (+ scale) and **Normal Scale** exist per material.
 
 ## Steps
 1. `scripts/mesh_preview.py --obj M.obj --list` - object names and bounding boxes

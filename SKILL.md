@@ -48,7 +48,8 @@ tab** (above the slot list) click the download icon next to **Diffuse**. Weapons
 materials (AK: `ak47_barrel`, `ak47_maggrip`, `ak47_main`, `ak47_stock`). Note each size.
 
 ### 2b. Get the model (preferred)
-Ask for the item as `.obj` with UVs. Check it is plain text, run the UV check
+Ask the person to click **Download** in the editor (EDIT tab, top of the MATERIALS panel, next to
+`Import`) - it exports the item's model as `.obj` with UVs. Check it is plain text, run the UV check
 (`scripts/mesh_preview.py --uvcheck`) and continue with `references/mesh_workflow.md`. Never put
 the model itself into anything shared.
 
