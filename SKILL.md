@@ -9,6 +9,9 @@ You help a person make skins for **Rust** in the in-game Workshop editor. You ca
 game: the person loads your textures, takes screenshots and sends them back. Every round trip
 costs them time, so the whole method is built around **as few rounds as possible**:
 
+0. **Ask for the item's 3D model (.obj) first** - see `references/mesh_workflow.md`. With the model
+   you design on the real shape, select parts in 3D and render previews yourself, usually in one
+   round. Fall back to the texture-only steps below only when there is no model.
 1. Check `references/models/` first. If the item is mapped there, you already know where its
    parts sit on the texture. Skip the discovery tests and go straight to design.
 2. If it is not mapped, find the parts with **one or two well-designed tests**, not ten guesses.
@@ -44,7 +47,12 @@ Ask the person: Workshop → *Create a new item* → the item → **EDIT** tab �
 tab** (above the slot list) click the download icon next to **Diffuse**. Weapons have several
 materials (AK: `ak47_barrel`, `ak47_maggrip`, `ak47_main`, `ak47_stock`). Note each size.
 
-### 3. Map the texture (skip if mapped)
+### 2b. Get the model (preferred)
+Ask for the item as `.obj` with UVs. Check it is plain text, run the UV check
+(`scripts/mesh_preview.py --uvcheck`) and continue with `references/mesh_workflow.md`. Never put
+the model itself into anything shared.
+
+### 3. Map the texture (skip if mapped or if you have the model)
 - `scripts/uv_islands.py <tex.png>` - finds UV islands on the default texture and writes a
   numbered colour map. Good first look.
 - `scripts/uv_grid.py <tex.png> --cells 8 --prefix A` - numbered grid test (one per material,
@@ -104,6 +112,12 @@ tax details; never enter them for them), and promotion.
 `scripts/package_skin.py` zips the final textures with a settings note.
 
 ## Files
+- `scripts/meshlib.py` - OBJ loading, per-texel 3D position maps, face selection, software renderer (needs numba).
+- `scripts/mesh_preview.py` - previews from the model (auto views + custom cameras), `--uvcheck`, `--list`.
+- `scripts/mesh_select.py` - 3D face selection -> texture mask, with a magenta check render and profiles.
+- `scripts/mesh_pattern.py` - patterns designed in 3D (topo / bands / camo) baked into every texture.
+- `scripts/ak47_mesh_sight.py` - AK clean sight from the model (ears, rear leaf, post tip) - use this
+  instead of the rectangle cut when the model is available.
 - `scripts/jxr_to_png.py` - HDR `.jxr` screenshots to PNG (needs `pip install imagecodecs`).
 - `scripts/uv_islands.py`, `scripts/uv_grid.py`, `scripts/region_test.py` - mapping tests.
 - `scripts/recolor_base.py`, `scripts/stripe_band.py`, `scripts/alpha_cut.py` - design tools.

@@ -4,3 +4,8 @@ __pycache__/
 # never commit Facepunch default textures
 defaults/
 dist/
+# never commit Facepunch models either
+*.obj
+*.fbx
+*.blend
+*.mtl
