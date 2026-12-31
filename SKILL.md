@@ -106,17 +106,28 @@ Ask for: both sides, first-person view (sights against the sky), and close-ups o
 you changed. Remind them: Color 255/255/255, Spec Color 255/255/255, Glossiness 1.00 unless you
 asked otherwise (a Glossiness of 2.0 makes everything look like chrome).
 
+### 5b. Store-style previews
+`scripts/showcase.py` renders the item alone on a studio background (smooth shading, soft shadow,
+optional accent glow): a 512x512 icon + 1024 hero + 1920x1080 gallery shots. Use them on the Steam
+page (and as the Workshop preview when uploading via the API). Clean previews matter: Facepunch's own
+advice is to present the Workshop page nicely.
+
 ### 6. Publish
 `references/publishing.md` - Workshop PUBLISH tab, auto-generated previews, Steam page,
 visibility, legal agreement, revenue share / payment info (the person enters their own bank and
 tax details; never enter them for them), and promotion.
 `scripts/package_skin.py` zips the final textures with a settings note.
+**Without the editor (experimental):** on the person's own PC (Claude Code) a skin can be published
+straight through the Steamworks API - `references/workshop_upload.md`, `scripts/workshop_manifest.py`,
+`scripts/workshop_upload.py`. Always a private test item first, and ask before every upload.
 
 ## Files
 - `scripts/meshlib.py` - OBJ loading, per-texel 3D position maps, face selection, software renderer (needs numba).
 - `scripts/mesh_preview.py` - previews from the model (auto views + custom cameras), `--uvcheck`, `--list`.
 - `scripts/mesh_select.py` - 3D face selection -> texture mask, with a magenta check render and profiles.
 - `scripts/mesh_pattern.py` - patterns designed in 3D (topo / bands / camo) baked into every texture.
+- `scripts/showcase.py` - clean store-style preview images (icon, hero, gallery) from the model.
+- `scripts/workshop_manifest.py`, `scripts/workshop_upload.py` - publish via the Steamworks API on the person's PC (experimental).
 - `scripts/ak47_mesh_sight.py` - AK clean sight from the model (ears, rear leaf, post tip) - use this
   instead of the rectangle cut when the model is available.
 - `scripts/jxr_to_png.py` - HDR `.jxr` screenshots to PNG (needs `pip install imagecodecs`).

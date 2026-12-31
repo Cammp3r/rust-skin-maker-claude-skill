@@ -182,3 +182,107 @@ def auto_views(V):
 
 def load_rgba(path):
     return np.asarray(Image.open(path).convert('RGBA')).astype(np.float32) / 255
+
+
+# ---------------------------------------------------------------- pretty renders (Workshop previews)
+@njit(cache=True)
+def _render_pretty(sp, depth, uvs, tv, tt, tid, texs, wh, cn, W, H, img, zb, lights, lcol, amb, spec, gloss, rim):
+    for i in range(tv.shape[0]):
+        a, b, c = tv[i, 0], tv[i, 1], tv[i, 2]
+        x0, y0 = sp[a, 0], sp[a, 1]; x1, y1 = sp[b, 0], sp[b, 1]; x2, y2 = sp[c, 0], sp[c, 1]
+        den = (y1 - y2) * (x0 - x2) + (x2 - x1) * (y0 - y2)
+        if abs(den) < 1e-12: continue
+        xmin = max(int(min(x0, x1, x2)), 0); xmax = min(int(max(x0, x1, x2)) + 1, W - 1)
+        ymin = max(int(min(y0, y1, y2)), 0); ymax = min(int(max(y0, y1, y2)) + 1, H - 1)
+        t = tid[i]; tw, th = wh[t, 0], wh[t, 1]
+        for y in range(ymin, ymax + 1):
+            for x in range(xmin, xmax + 1):
+                px, py = x + 0.5, y + 0.5
+                w0 = ((y1 - y2) * (px - x2) + (x2 - x1) * (py - y2)) / den
+                w1 = ((y2 - y0) * (px - x2) + (x0 - x2) * (py - y2)) / den
+                w2 = 1 - w0 - w1
+                if w0 < 0 or w1 < 0 or w2 < 0: continue
+                z = w0 * depth[a] + w1 * depth[b] + w2 * depth[c]
+                if z >= zb[y, x]: continue
+                u = w0 * uvs[tt[i, 0], 0] + w1 * uvs[tt[i, 1], 0] + w2 * uvs[tt[i, 2], 0]
+                v = w0 * uvs[tt[i, 0], 1] + w1 * uvs[tt[i, 1], 1] + w2 * uvs[tt[i, 2], 1]
+                tx = min(max(int(u * tw), 0), tw - 1); ty = min(max(int((1 - v) * th), 0), th - 1)
+                if texs[t, ty, tx, 3] < 0.5: continue
+                nx = w0 * cn[i, 0, 0] + w1 * cn[i, 1, 0] + w2 * cn[i, 2, 0]
+                ny = w0 * cn[i, 0, 1] + w1 * cn[i, 1, 1] + w2 * cn[i, 2, 1]
+                nz = w0 * cn[i, 0, 2] + w1 * cn[i, 1, 2] + w2 * cn[i, 2, 2]
+                ln = np.sqrt(nx * nx + ny * ny + nz * nz) + 1e-9
+                nx /= ln; ny /= ln; nz /= ln
+                if nz > 0: nx = -nx; ny = -ny; nz = -nz          # two-sided: face the camera (camera looks along +z)
+                zb[y, x] = z
+                r = amb; g = amb; bl = amb; sr = 0.0
+                for k in range(lights.shape[0]):
+                    lx, ly, lz = lights[k, 0], lights[k, 1], lights[k, 2]
+                    d = nx * lx + ny * ly + nz * lz
+                    if d > 0:
+                        r += d * lcol[k, 0]; g += d * lcol[k, 1]; bl += d * lcol[k, 2]
+                        hx, hy, hz = lx, ly, lz - 1.0                 # half vector with view dir (0,0,-1)
+                        hl = np.sqrt(hx * hx + hy * hy + hz * hz) + 1e-9
+                        sh = max(nx * hx / hl + ny * hy / hl + nz * hz / hl, 0.0)
+                        sr += (sh ** gloss) * lcol[k, 0]
+                fr = (1.0 + nz) ** 3 * rim                             # rim light on silhouettes
+                img[y, x, 0] = texs[t, ty, tx, 0] * r + spec * sr + fr
+                img[y, x, 1] = texs[t, ty, tx, 1] * g + spec * sr + fr
+                img[y, x, 2] = texs[t, ty, tx, 2] * bl + spec * sr + fr
+                img[y, x, 3] = 1.0
+
+
+def vertex_normals(V, F):
+    P = V[F[:, :3]]
+    fn = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])
+    vn = np.zeros_like(V)
+    for k in range(3): np.add.at(vn, F[:, k], fn)
+    # merge normals of vertices at the same position (UV seams split vertices)
+    key = np.round(V / 1e-5).astype(np.int64)
+    _, inv = np.unique(key, axis=0, return_inverse=True)
+    acc = np.zeros((inv.max() + 1, 3)); np.add.at(acc, inv, vn)
+    vn = acc[inv]
+    return vn / (np.linalg.norm(vn, axis=1, keepdims=True) + 1e-12)
+
+
+def render_pretty(V, T, parts, textures, view, W=1024, H=1024, ss=2, spec=0.25, gloss=40.0, rim=0.10, amb=0.3):
+    """Smooth-shaded studio render with key/fill/back light, specular and rim. Returns RGBA float (alpha = item)."""
+    Ws, Hs = W * ss, H * ss
+    yaw, pitch, dist, target, fov = view
+    cy, sy, cp, spp = np.cos(yaw), np.sin(yaw), np.cos(pitch), np.sin(pitch)
+    fwd = np.array([sy * cp, spp, cy * cp]); right = np.cross([0, 1, 0], fwd); right /= np.linalg.norm(right); up = np.cross(fwd, right)
+    sp, zc = camera(V, yaw, pitch, dist, target, fov, Ws, Hs)
+    F = np.concatenate([p[0] for p in parts]); tid = np.concatenate([np.full(len(p[0]), p[1]) for p in parts])
+    keep = zc[F[:, :3]].min(1) > 0.01 * dist
+    F, tid = F[keep], tid[keep]
+    vn = vertex_normals(V, F)
+    Rm = np.stack([right, up, fwd], 0)                      # world -> camera
+    cn = (vn @ Rm.T)[F[:, :3]]                              # per-corner normals in camera space
+    cn[..., 1] *= 1                                         # +y up in camera space
+    lights = np.array([[-0.55, 0.65, -0.52], [0.7, 0.15, -0.7], [0.1, 0.5, 0.86]])   # key (front-left-top), fill (right), back
+    lights /= np.linalg.norm(lights, axis=1, keepdims=True)
+    lcol = np.array([[1.0, 0.97, 0.92], [0.35, 0.38, 0.45], [0.55, 0.55, 0.6]])
+    mw = max(t.shape[1] for t in textures); mh = max(t.shape[0] for t in textures)
+    texs = np.zeros((len(textures), mh, mw, 4), np.float32); wh = np.zeros((len(textures), 2), np.int64)
+    for i, t in enumerate(textures): texs[i, :t.shape[0], :t.shape[1]] = t; wh[i] = (t.shape[1], t.shape[0])
+    img = np.zeros((Hs, Ws, 4)); zb = np.full((Hs, Ws), 1e18)
+    _render_pretty(sp, zc, T, F[:, :3], F[:, 3:6], tid.astype(np.int64), texs, wh, cn, Ws, Hs, img, zb, lights, lcol, amb, spec, gloss, rim)
+    img = np.clip(img, 0, 1)
+    if ss > 1: img = img.reshape(H, ss, W, ss, 4).mean((1, 3))
+    return img
+
+
+def fit_view(V, yaw, pitch, fov=0.5, fill=0.82, W=1024, H=1024):
+    """Camera distance and target so the model fills `fill` of the frame."""
+    c = (V.min(0) + V.max(0)) / 2; dist = np.linalg.norm(V.max(0) - V.min(0)) * 2.0
+    for _ in range(4):
+        sp, zc = camera(V, yaw, pitch, dist, c, fov, W, H)
+        ext = max((sp[:, 0].max() - sp[:, 0].min()) / W, (sp[:, 1].max() - sp[:, 1].min()) / H)
+        cx, cyy = (sp[:, 0].max() + sp[:, 0].min()) / 2, (sp[:, 1].max() + sp[:, 1].min()) / 2
+        # shift target so the projected bbox is centred
+        cyw, syw, cpw, spw = np.cos(yaw), np.sin(yaw), np.cos(pitch), np.sin(pitch)
+        fwd = np.array([syw * cpw, spw, cyw * cpw]); right = np.cross([0, 1, 0], fwd); right /= np.linalg.norm(right); up = np.cross(fwd, right)
+        f = 0.5 * W / np.tan(fov / 2)
+        c = c + right * (cx - W / 2) / f * dist - up * (cyy - H / 2) / f * dist
+        dist *= ext / fill
+    return (yaw, pitch, dist, c, fov)

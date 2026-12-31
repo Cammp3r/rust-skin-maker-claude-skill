@@ -44,6 +44,10 @@ Also: AK Dark Spectrum, [Matcha Latte Coffee Can](https://steamcommunity.com/sha
     **model-based workflow**: give Claude the item's `.obj` (editor → EDIT → **Download**) and it designs on the real 3D shape,
     selects parts in 3D (e.g. a clean AK sight with no remnants) and renders previews before you
     open the game (`references/mesh_workflow.md`)
+  - `showcase.py` - clean store-style previews (512 icon, hero, gallery) rendered from the model
+  - `workshop_manifest.py`, `workshop_upload.py` - **experimental**: publish straight to the Workshop via
+    the Steamworks API from your own PC (e.g. with Claude Code), no editor needed
+    (`references/workshop_upload.md`)
   - `package_skin.py` - zip the finished textures with an editor settings note
 - **Publishing notes** and **what helps / hurts store acceptance**.
 
